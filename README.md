@@ -1,7 +1,7 @@
 # walk-catchment-jakarta-mrt
 # How much of the 800 m circle can you actually walk to? A pilot at Blok M MRT Station, Jakarta
  
-> **Finding (preliminary):** On the mapped street network, about **60.2%** of the 800 m circle around Blok M MRT station lies within 50 m of a street that can be reached in a 10-minute walk from the station exits. An ideal street grid with the same exits reaches about 83–86% on the same measure..
+> **Finding (preliminary):** On the mapped street network, about **60.2%** of the 800 m circle around Blok M MRT station lies within 50 m of a street that can be reached in a 10-minute walk from the station exits. An ideal street grid with the same exits reaches about 83–86% on the same measure.
  
 ![Blok M walking catchment](outputs/blokm_part1_map.png)
  
@@ -9,7 +9,7 @@
  
 ## Why this matters
  
-Jakarta's detailed spatial plan (RDTR, Pergub 31/2022) directs higher building intensity to land within 800 m of transit stations, and national guidance links this distance to about a ten-minute walk (Permen ATR/BPN 16/2017). The plan treats this area as a circle. People, however, walk along streets, and around Blok M many routes are long, blocked or unmapped. If the land a station actually serves is smaller than the circle, density and investment may be directed to places riders cannot easily reach on foot.
+Jakarta's detailed spatial plan (RDTR, Pergub 31/2022) directs higher building intensity to land within 800 m of transit stations, and national guidance links this distance to about a ten-minute walk (Permen ATR/BPN 16/2017). The plan treats this area as a circle. People, however, walk along streets, and around Blok M many routes may be indirect, and some may be missing from the map. If the land a station actually serves is smaller than the circle, density and investment may be directed to places riders cannot easily reach on foot.
  
 This repository is a pilot for my master's research plan, *The Effective Catchment: How Streetscape Quality Shapes the Land Use That Transit Stations Actually Serve in Jakarta*. It covers the first stage only: the street network, without street quality.
  
@@ -57,17 +57,6 @@ Share of the 800 m circle served (%):
 | **Blok M** | **42.7** | **60.2** | **70.5** | **79.2** |
 
 Blok M stays below every grid at every strip width, by about 12 to 39 points. At the 50 m strip used in this pilot, the gap is about 23 to 26 points.
-
-**3. Sensitivity to the strip width.**
- 
-| Strip width | Blok M | Ideal grid (20 m blocks) | Difference |
-|---|---|---|---|
-| 25 m | 42.7% | 81.5% | 35.8 points |
-| 50 m | 60.2% | 86.0% | 25.8 points |
-| 75 m | 70.5% | 90.0% | 19.5 points|
-| 100 m | 79.2% | 93.5% | 14.3 points |
- 
-Blok M stays below the grid at every width, by about 14 to 39 points.
  
 ## Results
  
@@ -76,7 +65,7 @@ Blok M stays below the grid at every width, by about 14 to 39 points.
 | Ideal grid, same exits (20–100 m blocks) | about 83–86% |
 | Blok M, OpenStreetMap | 60.2% |
  
-Breakdown of the missing area:
+Breakdown of the 800m circle:
 - reachable: 60.2%
 - mapped street nearby, but too far to walk: 24.6%
 - no mapped street within 50 m: 15.2%
@@ -87,7 +76,7 @@ Breakdown of the missing area:
  
 - **Connectivity, not quality.** The network includes roads without sidewalks and ignores vendors, parked motorcycles, crossings and heat. A street counted as reachable may be unpleasant or unsafe to walk.
 - **Map completeness, not verified on site.** OpenStreetMap may miss alleys (*gang*) and private passages, and may include paths that are closed at some hours. Missing alleys would make the result too low; closed paths would make it too high. I have not checked either on site, so the result describes the mapped network, not the streets as they are.
-- **Assumed speed and distance.** 80 m/min and 800 m follow the planning guidance, not observed behaviour. Studies of Jakarta MRT users suggest that many accept shorter walks.
+- **Assumed speed and distance.** 80 m/min and 800 m follow the planning guidance, not observed behaviour. Studies of Jakarta MRT (Afkara & Kusuma, 2020) users suggest that many accept shorter walks.
 - **One station.** Blok M has a bus terminal, a mall and large blocks, so it may not represent other stations. The analysis is being extended to all 13 North–South line stations.
 - **The yardstick depends on block size.** I report a range for the ideal grid, not a single number.
  
@@ -102,7 +91,7 @@ This pilot is the first stage of research question 2 of my plan: how much smalle
  
 ## How to reproduce
  
-Requires Python 3.12 (other recent versions should also work).
+Requires Python 3.14 (Tested with Python 3.14, other recent versions should also work).
  
 ```bash
 git clone https://github.com/damasd/walk-catchment-jakarta-mrt.git
@@ -126,7 +115,7 @@ The QGIS project in `qgis/` reads `outputs/blokm_part1.gpkg` and produces the fi
  
 ## Use of AI tools
  
-I used an AI assistant (Claude) to help write and test parts of the code and to review my reasoning. I chose the research question and the assumptions, checked the station exits, interpreted the results and structure this README. I can explain every step of the analysis.
+I used Claude to help write and test the code, draft this README and review my reasoning. I decided the research question and assumptions, and interpreted the results. I can explain every step of the analysis.
  
 <!-- TODO: adjust this to describe exactly how you used AI. Keep it honest and specific. -->
  

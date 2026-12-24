@@ -229,3 +229,4 @@ __pycache__/
 *.gpkg-wal
 *.gpkg-shm
 *~
+data/
