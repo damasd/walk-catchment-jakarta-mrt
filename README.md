@@ -1,5 +1,5 @@
 # walk-catchment-jakarta-mrt
-# How much of the 800 m circle can you actually walk to? A pilot at Jakarta MRT Station
+# How much of the 800 m circle can you actually walk to? A pilot at Blok M MRT Station, Jakarta
  
 > **Finding (preliminary):** On the mapped street network, about **60.2%** of the 800 m circle around Blok M MRT station lies within 50 m of a street that can be reached in a 10-minute walk from the station exits. An ideal street grid with the same exits reaches about 83–86% on the same measure..
  
@@ -38,15 +38,26 @@ How much of the 800 m circle around Blok M MRT station is within reach of a 10-m
 |---|---|---|
 | Walking distance | 800 m | Planning radius in the RDTR |
 | Walking speed | 80 m/min | 800 m in 10 minutes |
-| Strip width | 50 m | My choice, roughly one building plot deep. Forsyth et al. (2012) used 150 m. Tested from 25 to 150 m below |
+| Strip width | 50 m | My choice, roughly one building plot deep. Forsyth et al. (2012) used 150 m. Tested from 25 to 100 m below |
 | Network | Mapped streets that are not private, under construction or bus-only | Roads without sidewalks are included, so the result shows connectivity, not comfort |
  
 ## Checks
  
 **1. Code check on a known answer.** On a very fine square grid, the points within 800 m of walking form a diamond whose area is 2/π ≈ 63.7% of the circle. My code gives 63.4% on a grid with 20 m blocks, and the result approaches 63.7% as blocks get smaller.
  
-**2. Yardstick.** Even an ideal grid cannot reach 100%, because walking along streets uses up distance at every turn. With the same seven exits, an ideal grid reaches 86.0% with 20 m blocks and 82.8% with 100 m blocks.. I compare Blok M with this range, not with 100%.
- 
+**2. Comparison with an ideal grid.** Even an ideal grid cannot reach 100%, because walking along streets is longer than a straight line. I therefore compare Blok M with ideal square grids that have the same seven exits and the same strip width, so that only the street layout differs.
+
+Share of the 800 m circle served (%):
+
+| Street layout | 25 m strip | 50 m strip | 75 m strip | 100 m strip |
+|---|---|---|---|---|
+| Ideal grid, 20 m blocks | 81.5 | 86.0 | 90.0 | 93.5 |
+| Ideal grid, 50 m blocks | 79.3 | 84.5 | 88.7 | 92.5 |
+| Ideal grid, 100 m blocks | 58.1 | 82.8 | 87.7 | 91.6 |
+| **Blok M** | **42.7** | **60.2** | **70.5** | **79.2** |
+
+Blok M stays below every grid at every strip width, by about 12 to 39 points. At the 50 m strip used in this pilot, the gap is about 23 to 26 points.
+
 **3. Sensitivity to the strip width.**
  
 | Strip width | Blok M | Ideal grid (20 m blocks) | Difference |
