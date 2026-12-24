@@ -6,7 +6,7 @@ README
  · MD
 # How much of the 800 m circle can you actually walk to? A pilot at Blok M MRT, Jakarta
  
-> **Finding (preliminary):** On the mapped street network, about **[60]%** of the 800 m circle around Blok M MRT station lies within 50 m of a street that can be reached in a 10-minute walk from the station exits. An ideal street grid reaches about **70–74%** on the same measure.
+> **Finding (preliminary):** On the mapped street network, about **[60.2]%** of the 800 m circle around Blok M MRT station lies within 50 m of a street that can be reached in a 10-minute walk from the station exits. An ideal street grid reaches about **70–74%** on the same measure.
  
 ![Blok M walking catchment](outputs/maps/blokm_catchment_map.png)
  
@@ -56,11 +56,10 @@ How much of the 800 m circle around Blok M MRT station is within reach of a 10-m
  
 | Strip width | Blok M | Ideal grid (20 m blocks) | Difference |
 |---|---|---|---|
-| 25 m | [ ] | [ ] | [ ] |
+| 25 m | [42.7]% | 74.2% | [31.5] points |
 | 50 m | [60.2]% | 74.2% | [14.0] points |
-| 75 m | [ ] | [ ] | [ ] |
-| 100 m | [ ] | [ ] | [ ] |
-| 150 m | [ ] | [ ] | [ ] |
+| 75 m | [70.5]% | 74.2% | [3.7] points|
+| 100 m | [79.2]% | 74.2% | [-5.0] points |
  
 <!-- TODO: fill from the strip-width cell. Then write one sentence: does Blok M stay below the grid at every width? -->
  
@@ -90,7 +89,6 @@ How much of the 800 m circle around Blok M MRT station is within reach of a 10-m
  
 This pilot is the first stage of research question 2 of my plan: how much smaller each station's effective catchment is than the fixed radius. The plan adds:
  
-0. **Site verification.** Walking the areas listed above to record missing alleys and closed paths, as part of the feasibility check planned for the first semester.
 1. **Street quality in minutes (RQ1).** An image-based stated choice survey that values sidewalk width, greenery, vendors and parked motorcycles in minutes of walking.
 2. **Streetscape-weighted catchments (RQ2).** Repeating this analysis with each street's walking time adjusted for its quality, for all stations of the North–South line.
 3. **Accessibility lost (RQ3).** How many destinations riders can no longer reach on foot once street quality is counted.
@@ -121,7 +119,7 @@ The QGIS project in `qgis/` reads `outputs/blokm_part1.gpkg` and produces the fi
  
 ## Use of AI tools
  
-I used an AI assistant (Claude) to help write and test parts of the code and to review my reasoning. I chose the research question and the assumptions, checked the station exits, interpreted the results and wrote this README. I can explain every step of the analysis.
+I used an AI assistant (Claude) to help write and test parts of the code and to review my reasoning. I chose the research question and the assumptions, checked the station exits, interpreted the results and structure this README. I can explain every step of the analysis.
  
 <!-- TODO: adjust this to describe exactly how you used AI. Keep it honest and specific. -->
  
