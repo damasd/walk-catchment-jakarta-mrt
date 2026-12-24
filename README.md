@@ -1,14 +1,9 @@
-# walk-catchment-blokm
-
-
-
-README
- · MD
-# How much of the 800 m circle can you actually walk to? A pilot at Blok M MRT, Jakarta
+# walk-catchment-jakarta-mrt
+# How much of the 800 m circle can you actually walk to? A pilot at Jakarta MRT Station
  
-> **Finding (preliminary):** On the mapped street network, about **[60.2]%** of the 800 m circle around Blok M MRT station lies within 50 m of a street that can be reached in a 10-minute walk from the station exits. An ideal street grid reaches about **70–74%** on the same measure.
+> **Finding (preliminary):** On the mapped street network, about **60.2%** of the 800 m circle around Blok M MRT station lies within 50 m of a street that can be reached in a 10-minute walk from the station exits. An ideal street grid with the same exits reaches about 83–86% on the same measure..
  
-![Blok M walking catchment](outputs/maps/blokm_catchment_map.png)
+![Blok M walking catchment](outputs/blokm_part1_map.png)
  
 <!-- TODO: replace with your QGIS map export. -->
  
@@ -26,13 +21,13 @@ How much of the 800 m circle around Blok M MRT station is within reach of a 10-m
  
 | Data | Source | Date | Licence |
 |---|---|---|---|
-| Walking network and building footprints | OpenStreetMap, via OSMnx | Downloaded [2026-12-16] | ODbL, © OpenStreetMap contributors |
-| Station exits | OpenStreetMap, checked against Google Maps and satellite imagery | Checked [DATE] | ODbL |
+| Walking network and building footprints | OpenStreetMap, via OSMnx | Downloaded 2026-12-16 | ODbL, © OpenStreetMap contributors |
+| Station exits | OpenStreetMap, checked against Google Maps and satellite imagery | Checked 2026-12-16 | ODbL |
  
 ## Method
  
 1. **Network.** I downloaded the walkable street network around the station with OSMnx, using its walking filter and excluding bus lanes (`busway`).
-2. **Start points.** The walk starts at the [7] station exits, not at a single station point. Each exit is joined to the nearest street at the point where it meets it.
+2. **Start points.** The walk starts at the 7 station exits, not at a single station point. Each exit is joined to the nearest street at the point where it meets it.
 3. **Reachable streets.** I found the shortest walking distance from the nearest exit to every junction (Dijkstra's algorithm) and kept every street, or part of a street, within 800 m. 800 m equals 10 minutes at 80 m per minute, the speed implied by the national guidance.
 4. **Served land.** I counted the land within 50 m of a reachable street (a network buffer, following the "sausage" buffer method of Forsyth et al., 2012) and divided its area inside the circle by the area of the circle.
 5. **Possible gaps in the map.** I listed the areas inside the circle with no mapped street within 50 m. Some are large compounds, malls or the bus terminal; others may hide alleys (*gang*) missing from OpenStreetMap. I did not verify them on site in this pilot.
@@ -50,39 +45,39 @@ How much of the 800 m circle around Blok M MRT station is within reach of a 10-m
  
 **1. Code check on a known answer.** On a very fine square grid, the points within 800 m of walking form a diamond whose area is 2/π ≈ 63.7% of the circle. My code gives 63.4% on a grid with 20 m blocks, and the result approaches 63.7% as blocks get smaller.
  
-**2. Yardstick.** Even an ideal grid cannot reach 100%, because walking along streets uses up distance at every turn. On the 50 m strip measure, an ideal grid reaches 74.2% with 20 m blocks and 70.4% with 100 m blocks. I compare Blok M with this range, not with 100%.
+**2. Yardstick.** Even an ideal grid cannot reach 100%, because walking along streets uses up distance at every turn. With the same seven exits, an ideal grid reaches 86.0% with 20 m blocks and 82.8% with 100 m blocks.. I compare Blok M with this range, not with 100%.
  
 **3. Sensitivity to the strip width.**
  
 | Strip width | Blok M | Ideal grid (20 m blocks) | Difference |
 |---|---|---|---|
-| 25 m | [42.7]% | 74.2% | [31.5] points |
-| 50 m | [60.2]% | 74.2% | [14.0] points |
-| 75 m | [70.5]% | 74.2% | [3.7] points|
-| 100 m | [79.2]% | 74.2% | [-5.0] points |
+| 25 m | 42.7% | 81.5% | 35.8 points |
+| 50 m | 60.2% | 86.0% | 25.8 points |
+| 75 m | 70.5% | 90.0% | 19.5 points|
+| 100 m | 79.2% | 93.5% | 14.3 points |
  
-<!-- TODO: fill from the strip-width cell. Then write one sentence: does Blok M stay below the grid at every width? -->
+Blok M stays below the grid at every width, by about 14 to 39 points.
  
 ## Results
  
 | | Share of the 800 m circle within 50 m of a reachable street |
 |---|---|
-| Ideal grid (20–100 m blocks) | about 70–74% |
-| Blok M, OpenStreetMap | [60.2]% |
+| Ideal grid, same exits (20–100 m blocks) | about 83–86% |
+| Blok M, OpenStreetMap | 60.2% |
  
-<!-- TODO: add the breakdown of the missing area:
-- reachable: [ ]%
-- mapped street nearby, but too far to walk: [ ]%
-- no mapped street within 50 m: [ ]% -->
+Breakdown of the missing area:
+- reachable: 60.2%
+- mapped street nearby, but too far to walk: 24.6%
+- no mapped street within 50 m: 15.2%
  
-[TODO: Two or three sentences in your own words. What does the map show? Where is the land that cannot be reached, and why: large blocks, detours, the bus terminal, the railway, possibly missing alleys?]
+<!--TODO: Describe What does the map show? Where is the land that cannot be reached, and why: large blocks, detours, the bus terminal, the railway?-->
  
 ## Limitations
  
 - **Connectivity, not quality.** The network includes roads without sidewalks and ignores vendors, parked motorcycles, crossings and heat. A street counted as reachable may be unpleasant or unsafe to walk.
 - **Map completeness, not verified on site.** OpenStreetMap may miss alleys (*gang*) and private passages, and may include paths that are closed at some hours. Missing alleys would make the result too low; closed paths would make it too high. I have not checked either on site, so the result describes the mapped network, not the streets as they are.
 - **Assumed speed and distance.** 80 m/min and 800 m follow the planning guidance, not observed behaviour. Studies of Jakarta MRT users suggest that many accept shorter walks.
-- **One station.** Blok M has a bus terminal, a mall and large blocks, so it may not represent other stations.
+- **One station.** Blok M has a bus terminal, a mall and large blocks, so it may not represent other stations. The analysis is being extended to all 13 North–South line stations.
 - **The yardstick depends on block size.** I report a range for the ideal grid, not a single number.
  
 ## Next steps: how this fits my research plan
@@ -99,19 +94,20 @@ This pilot is the first stage of research question 2 of my plan: how much smalle
 Requires Python 3.12 (other recent versions should also work).
  
 ```bash
-git clone https://github.com/[USERNAME]/walk-catchment-blokm.git
-cd walk-catchment-blokm
+git clone https://github.com/damasd/walk-catchment-jakarta-mrt.git
+cd walk-catchment-jakarta-mrt
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
  
-Open `blokm_part1_catchment.ipynb` and choose **Restart** and **Run All**. The first run downloads OpenStreetMap data, so the network may differ slightly from mine if the map has been edited since [2026-12-16]. Results are saved in `outputs/`.
+Open `01_blokm_test.ipynb` and choose **Restart** and **Run All**. The first run downloads OpenStreetMap data, so the network may differ slightly from mine if the map has been edited since 2026-12-16. Results are saved in `outputs/`.
  
 The QGIS project in `qgis/` reads `outputs/blokm_part1.gpkg` and produces the final map.
  
 ```
-├── blokm_part1_catchment.ipynb   analysis
+├── 01_blokm_test.ipynb           analysis
+├── 02_mrt13_catchment.ipynb      13 stations, in progress
 ├── outputs/                      results, written by the notebook
 ├── qgis/                         map design: project, styles, layout
 └── requirements.txt
