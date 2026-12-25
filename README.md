@@ -8,7 +8,7 @@
 
 Jakarta's detailed spatial plan (RDTR, Pergub 31/2022) directs higher building intensity to land within 800 m of transit stations, and national guidance links this distance to about a ten-minute walk (Permen ATR/BPN 16/2017). The plan treats this area as a circle, but people walk along streets. If a station serves fewer buildings than the circle suggests, density and investment may go to places that riders cannot easily reach on foot.
 
-An earlier study compared the area that can be reached from the same 13 stations (Prayogi et al., 2022). This project asks about the *buildings* instead, and why some of them are missed.
+An earlier study measured how much area can be reached from the same 13 stations (Prayogi et al., 2022). This project asks about buildings, because people walk to buildings, not to land. The two give different answers: Bendungan Hilir ranks 2nd by land but 10th by buildings, because much of its housing is near the edge of the circle.
 
 It is a pilot for my master's research plan, *The Effective Catchment: How Streetscape Quality Shapes the Land Use That Transit Stations Actually Serve in Jakarta*. It covers the street network only, not street quality.
 
