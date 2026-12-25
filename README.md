@@ -1,98 +1,113 @@
-# walk-catchment-jakarta-mrt
-# How much of the 800 m circle can you actually walk to? A pilot at Blok M MRT Station, Jakarta
- 
-> **Finding (preliminary):** On the mapped street network, about **60.2%** of the 800 m circle around Blok M MRT station lies within 50 m of a street that can be reached in a 10-minute walk from the station exits. An ideal street grid with the same exits reaches about 83–86% on the same measure.
- 
-![Blok M walking catchment](outputs/blokm_part1_map.png)
- 
-<!-- TODO: replace with your QGIS map export. -->
- 
+# Which buildings can you walk to from each Jakarta MRT station?
+
+> **Finding (preliminary):** Of the 38,055 buildings within 800 m of the 13 stations on Jakarta's North–South MRT line, about **64%** can be reached within an 800 m walk along the mapped streets. The share ranges from **39% at Fatmawati** to **74% at Setiabudi**.
+
+![Share of buildings reached at each station](outputs/mrt13_buildings.png)
+
 ## Why this matters
- 
-Jakarta's detailed spatial plan (RDTR, Pergub 31/2022) directs higher building intensity to land within 800 m of transit stations, and national guidance links this distance to about a ten-minute walk (Permen ATR/BPN 16/2017). The plan treats this area as a circle. People, however, walk along streets, and around Blok M many routes may be indirect, and some may be missing from the map. If the land a station actually serves is smaller than the circle, density and investment may be directed to places riders cannot easily reach on foot.
- 
-This repository is a pilot for my master's research plan, *The Effective Catchment: How Streetscape Quality Shapes the Land Use That Transit Stations Actually Serve in Jakarta*. It covers the first stage only: the street network, without street quality.
- 
+
+Jakarta's detailed spatial plan (RDTR, Pergub 31/2022) directs higher building intensity to land within 800 m of transit stations, and national guidance links this distance to about a ten-minute walk (Permen ATR/BPN 16/2017). The plan treats this area as a circle, but people walk along streets. If a station serves fewer buildings than the circle suggests, density and investment may go to places that riders cannot easily reach on foot.
+
+An earlier study compared the area that can be reached from the same 13 stations (Prayogi et al., 2022). This project asks about the *buildings* instead, and why some of them are missed.
+
+It is a pilot for my master's research plan, *The Effective Catchment: How Streetscape Quality Shapes the Land Use That Transit Stations Actually Serve in Jakarta*. It covers the street network only, not street quality.
+
 ## Question
- 
-How much of the 800 m circle around Blok M MRT station is within reach of a 10-minute walk along the street network?
- 
+
+Of the buildings within 800 m of each station, how many can be reached within an 800 m walk, and why are the rest missed?
+
+## Results
+
+Every building within 800 m goes into one group:
+
+| Group | Rule |
+|---|---|
+| **Reached** | Within 50 m of a street that can be reached in an 800 m walk |
+| **Too far** | Within 50 m of a mapped street, but not one that can be reached in 800 m |
+| **Unknown** | No mapped street within 50 m: a large plot, or an alley missing from the map |
+
+100% is impossible, because people follow streets and cannot walk in a straight line. Each station is therefore compared with a perfect street grid that has the same exits. The **shortfall** is what the grid reaches minus what the real streets reach.
+
+| Station | Reached (%) | Too far (%) | Unknown (%) | Perfect grid (%) | Shortfall (points) |
+|---|---|---|---|---|---|
+| Blok A | 72.5 | 24.5 | 3.1 | 77.7 | 5.2 |
+| Setiabudi | 74.0 | 25.5 | 0.5 | 82.4 | 8.4 |
+| Haji Nawi | 67.2 | 31.5 | 1.3 | 77.1 | 10.0 |
+| Cipete Raya | 73.1 | 23.0 | 3.9 | 85.3 | 12.2 |
+| Istora | 46.5 | 39.8 | 13.7 | 66.0 | 19.5 |
+| Bendungan Hilir | 55.3 | 44.3 | 0.4 | 75.4 | 20.1 |
+| ASEAN | 56.1 | 30.6 | 13.3 | 76.1 | 20.1 |
+| Senayan | 60.0 | 32.6 | 7.4 | 81.4 | 21.4 |
+| Bundaran HI | 60.8 | 37.4 | 1.8 | 87.6 | 26.8 |
+| Blok M | 56.4 | 24.2 | 19.4 | 86.8 | 30.4 |
+| Dukuh Atas | 57.2 | 39.7 | 3.1 | 87.7 | 30.5 |
+| Lebak Bulus | 42.0 | 39.3 | 18.7 | 82.8 | 40.8 |
+| Fatmawati | 39.3 | 50.2 | 10.5 | 87.9 | 48.6 |
+| **All 13, each building once** | **64.3** | **30.1** | **5.7** | | |
+
+Neighbouring circles overlap, so the stations cannot be added together. The last row counts each building once, in its best group.
+
+![Maps of the 13 stations](outputs/mrt13_maps.png)
+
+**A toll road can matter more than distance.** Fatmawati is low because most of its buildings (62%) are north of the station, where a toll road separates them from the exits. Buildings on both sides are about equally far in a straight line, but those in the south are much easier to reach:
+
+| Straight line to the nearest exit | Reached, north (%) | Reached, south (%) |
+|---|---|---|
+| 0–200 m | 33 | 98 |
+| 200–400 m | 22 | 94 |
+| 400–600 m | 37 | 71 |
+| 600–800 m | 12 | 13 |
+
+**Other stations need other explanations.** Lebak Bulus also falls far short, but the map shows that most of its missed buildings are on the station's own side of the toll road. At Blok M and Lebak Bulus, about one building in five has no mapped street nearby, so missing alleys may explain part of the gap.
+
+**Small buildings are missed more often.** At every station, the share reached is higher by footprint area than by number of buildings. At Istora it is 72% by footprint and 46% by number.
+
 ## Data
- 
+
 | Data | Source | Date | Licence |
 |---|---|---|---|
-| Walking network and building footprints | OpenStreetMap, via OSMnx | Downloaded 2026-12-16 | ODbL, © OpenStreetMap contributors |
-| Station exits | OpenStreetMap, checked against Google Maps and satellite imagery | Checked 2026-12-16 | ODbL |
- 
+| Streets and station exits | OpenStreetMap, via OSMnx | 24–25 December 2026 | ODbL |
+| Buildings | Overture Maps, release 2026-12-16.0 (81% OpenStreetMap, 14% Google, 5% Microsoft) | 25 December 2026 | ODbL |
+| Station points | Keputusan Gubernur DKI Jakarta 266/2022 | 21 March 2022 | |
+
 ## Method
- 
-1. **Network.** I downloaded the walkable street network around the station with OSMnx, using its walking filter and excluding bus lanes (`busway`).
-2. **Start points.** The walk starts at the 7 station exits, not at a single station point. Each exit is joined to the nearest street at the point where it meets it.
-3. **Reachable streets.** I found the shortest walking distance from the nearest exit to every junction (Dijkstra's algorithm) and kept every street, or part of a street, within 800 m. 800 m equals 10 minutes at 80 m per minute, the speed implied by the national guidance.
-4. **Served land.** I counted the land within 50 m of a reachable street (a network buffer, following the "sausage" buffer method of Forsyth et al., 2012) and divided its area inside the circle by the area of the circle.
-5. **Possible gaps in the map.** I listed the areas inside the circle with no mapped street within 50 m. Some are large compounds, malls or the bus terminal; others may hide alleys (*gang*) missing from OpenStreetMap. I did not verify them on site in this pilot.
- 
-### Assumptions
- 
-| Assumption | Value | Why |
-|---|---|---|
-| Walking distance | 800 m | Planning radius in the RDTR |
-| Walking speed | 80 m/min | 800 m in 10 minutes |
-| Strip width | 50 m | My choice, roughly one building plot deep. Forsyth et al. (2012) used 150 m. Tested from 25 to 100 m below |
-| Network | Mapped streets that are not private, under construction or bus-only | Roads without sidewalks are included, so the result shows connectivity, not comfort |
- 
+
+1. **Streets.** I used the mapped walking network, without bus lanes. Roads without sidewalks are included.
+2. **Start points.** Each walk starts at the station exits, joined to the nearest street.
+3. **Reachable streets.** I kept every street, or part of a street, within 800 m of an exit along the network (Dijkstra's algorithm). 800 m is 10 minutes at 80 m per minute.
+4. **Buildings.** Each building goes into one of the three groups above.
+5. **Perfect grid.** The same steps are repeated on a grid with 20 m blocks and the same exits.
+
+The method was first tested on Blok M. The tests are in [docs/blokm_test.md](docs/blokm_test.md).
+
 ## Checks
- 
-**1. Code check on a known answer.** On a very fine square grid, the points within 800 m of walking form a diamond whose area is 2/π ≈ 63.7% of the circle. My code gives 63.4% on a grid with 20 m blocks, and the result approaches 63.7% as blocks get smaller.
- 
-**2. Comparison with an ideal grid.** Even an ideal grid cannot reach 100%, because walking along streets is longer than a straight line. I therefore compare Blok M with ideal square grids that have the same seven exits and the same strip width, so that only the street layout differs.
 
-Share of the 800 m circle served (%):
+- **Known answer.** On a fine grid, 2/π ≈ 63.7% of the circle can be reached. The code gives 63.8% of the street length.
+- **The 50 m rule.** Changing it changes the percentages, but less the order of the stations. With 25 m and 75 m, Fatmawati moves between 29% and 48%, and Blok A between 62% and 80%. The rank correlation with the 50 m order is 0.91 and 0.96.
+- **Walking routes.** I compared two Fatmawati routes with Google Maps: 941 m in this project against 800 m, and 1,063 m against 1.0 km.
+- **Exits.** For five stations, the number of exits is consistent with news reports. I did not check their positions on site.
 
-| Street layout | 25 m strip | 50 m strip | 75 m strip | 100 m strip |
-|---|---|---|---|---|
-| Ideal grid, 20 m blocks | 81.5 | 86.0 | 90.0 | 93.5 |
-| Ideal grid, 50 m blocks | 79.3 | 84.5 | 88.7 | 92.5 |
-| Ideal grid, 100 m blocks | 58.1 | 82.8 | 87.7 | 91.6 |
-| **Blok M** | **42.7** | **60.2** | **70.5** | **79.2** |
-
-Blok M stays below every grid at every strip width, by about 12 to 39 points. At the 50 m strip used in this pilot, the gap is about 23 to 26 points.
- 
-## Results
- 
-| | Share of the 800 m circle within 50 m of a reachable street |
-|---|---|
-| Ideal grid, same exits (20–100 m blocks) | about 83–86% |
-| Blok M, OpenStreetMap | 60.2% |
- 
-Breakdown of the 800m circle:
-- reachable: 60.2%
-- mapped street nearby, but too far to walk: 24.6%
-- no mapped street within 50 m: 15.2%
- 
-<!--TODO: Describe What does the map show? Where is the land that cannot be reached, and why: large blocks, detours, the bus terminal, the railway?-->
- 
 ## Limitations
- 
-- **Connectivity, not quality.** The network includes roads without sidewalks and ignores vendors, parked motorcycles, crossings and heat. A street counted as reachable may be unpleasant or unsafe to walk.
-- **Map completeness, not verified on site.** OpenStreetMap may miss alleys (*gang*) and private passages, and may include paths that are closed at some hours. Missing alleys would make the result too low; closed paths would make it too high. I have not checked either on site, so the result describes the mapped network, not the streets as they are.
-- **Assumed speed and distance.** 80 m/min and 800 m follow the planning guidance, not observed behaviour. Studies of Jakarta MRT (Afkara & Kusuma, 2020) users suggest that many accept shorter walks.
-- **One station.** Blok M has a bus terminal, a mall and large blocks, so it may not represent other stations. The analysis is being extended to all 13 North–South line stations.
-- **The yardstick depends on block size.** I report a range for the ideal grid, not a single number.
- 
+
+- **The map may be incomplete.** The data cannot show roads or alleys that are missing from the public map. A missing alley makes a result too low, and a path that is closed in reality makes it too high.
+- **Distance only.** The result says nothing about how people perceive the street, who they are, or the weather. A building counted as reached may still be unpleasant or unsafe to walk to.
+- **Footprints, not people.** The data does not show floors, residents or how a building is used, so towers are understated.
+- **A perfect grid is a yardstick, not a target.** It ignores toll roads, rivers and large plots, and the result depends on its block size and direction.
+- **A planning assumption.** 800 m and 80 m per minute come from planning guidance. A survey of Jakarta MRT users suggests that many accept shorter walks (Afkara & Kusuma, 2020).
+
 ## Next steps: how this fits my research plan
- 
-This pilot is the first stage of research question 2 of my plan: how much smaller each station's effective catchment is than the fixed radius. The plan adds:
- 
-1. **Street quality in minutes (RQ1).** An image-based stated choice survey that values sidewalk width, greenery, vendors and parked motorcycles in minutes of walking.
-2. **Streetscape-weighted catchments (RQ2).** Repeating this analysis with each street's walking time adjusted for its quality, for all stations of the North–South line.
-3. **Accessibility lost (RQ3).** How many destinations riders can no longer reach on foot once street quality is counted.
-4. **Where to invest (RQ4).** Which street improvements would recover the most accessibility.
- 
+
+This pilot is the first stage of research question 2: how much smaller each station's effective catchment is than the fixed radius. The plan adds:
+
+1. **Street quality in minutes (RQ1):** a survey that values sidewalks, greenery, vendors and parked motorcycles in minutes of walking.
+2. **Catchments weighted by street quality (RQ2):** this analysis repeated with each street's walking time adjusted.
+3. **Accessibility lost (RQ3):** how many destinations riders can no longer reach on foot.
+4. **Where to invest (RQ4):** which street improvements would recover the most accessibility.
+
 ## How to reproduce
- 
-Requires Python 3.14 (Tested with Python 3.14, other recent versions should also work).
- 
+
+Tested with Python 3.14.
+
 ```bash
 git clone https://github.com/damasd/walk-catchment-jakarta-mrt.git
 cd walk-catchment-jakarta-mrt
@@ -100,41 +115,43 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate    Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
- 
-Open `01_blokm_test.ipynb` and choose **Restart** and **Run All**. The first run downloads OpenStreetMap data, so the network may differ slightly from mine if the map has been edited since 2026-12-16. Results are saved in `outputs/`.
- 
-The QGIS project in `qgis/` reads `outputs/blokm_part1.gpkg` and produces the final map.
- 
+
+Open `02_mrt13_catchment.ipynb` and choose **Run All**. The first run downloads the data from public servers, which can be slow or busy. Results may differ slightly if the maps have been edited since.
+
 ```
-├── 01_blokm_test.ipynb           analysis
-├── 02_mrt13_catchment.ipynb      13 stations, in progress
-├── outputs/                      results, written by the notebook
-├── qgis/                         map design: project, styles, layout
+├── 01_blokm_test.ipynb         method test at one station
+├── 02_mrt13_catchment.ipynb    main analysis, 13 stations
+├── docs/blokm_test.md          write-up of the Blok M test
+├── outputs/                    results (blokm_ and mrt13_ files)
+├── qgis/                       map design for Blok M
+├── CHANGELOG.md
 └── requirements.txt
 ```
- 
+
 ## Use of AI tools
- 
-I used Claude to help write and test the code, draft this README and review my reasoning. I decided the research question and assumptions, and interpreted the results. I can explain every step of the analysis.
- 
-<!-- TODO: adjust this to describe exactly how you used AI. Keep it honest and specific. -->
- 
+
+I used Claude to help write and test the code, draft this README and review my reasoning. I decided the research question and assumptions, and interpreted the results.
+
 ## References
- 
-Forsyth, A., Van Riper, D., Larson, N., Wall, M., & Neumark-Sztainer, D. (2012). Creating a replicable, valid cross-platform buffering technique: The sausage network buffer for measuring food and physical activity built environments. *International Journal of Health Geographics, 11*, 14. https://doi.org/10.1186/1476-072X-11-14
- 
-Boeing, G. (2017). OSMnx: New methods for acquiring, constructing, analyzing, and visualizing complex street networks. *Computers, Environment and Urban Systems, 65*, 126–139. https://doi.org/10.1016/j.compenvurbsys.2017.05.004
- 
-<!-- TODO: check the OSMnx documentation for the citation its author currently prefers. -->
- 
+
+Afkara, A. V., & Kusuma, A. (2020). Walking distance perception in Jakarta MRT station area. *Proceedings of the 2nd International Symposium on Transportation Studies in Developing Countries (ISTSDC 2019)*. Atlantis Press. https://doi.org/10.2991/aer.k.200220.025
+
+Boeing, G. (2025). Modeling and analyzing urban networks and amenities with OSMnx. *Geographical Analysis, 57*(4), 567–577. https://doi.org/10.1111/gean.70009
+
 Kementerian ATR/BPN. (2017). *Peraturan Menteri ATR/BPN Nomor 16 Tahun 2017 tentang Pedoman Pengembangan Kawasan Berorientasi Transit*.
- 
+
+Overture Maps Foundation. (2026). *Overture Maps, buildings theme* (release 2026-12-16.0). https://overturemaps.org
+
+Pemerintah Provinsi DKI Jakarta. (2022). *Keputusan Gubernur Nomor 266 Tahun 2022* (MRT alignment). https://jdih.jakarta.go.id/link/download-fulltext/5120
+
 Pemerintah Provinsi DKI Jakarta. (2022). *Peraturan Gubernur Nomor 31 Tahun 2022 tentang Rencana Detail Tata Ruang Wilayah Perencanaan Provinsi DKI Jakarta*.
- 
+
+Prayogi, L., Purwantiasning, A. W., Hantono, D., & Sari, Y. (2022). Openrouteservice pedestrian reach analysis on road networks around metro stations. *ICECREAM 2022*, Universitas Muhammadiyah Jakarta. https://jurnal.umj.ac.id/index.php/icecream/article/view/14720/7723
+
 ## Licence
- 
-Code: MIT. Map data: © OpenStreetMap contributors, available under the Open Database Licence (ODbL).
- 
+
+Code: MIT. Map data: © OpenStreetMap contributors and Overture Maps Foundation, available under the Open Database Licence (ODbL).
+
 ## Author
- 
+
 Damas Dwinito Pradipta, damasdwinito@gmail.com, linkedin.com/in/damasdwinito/
